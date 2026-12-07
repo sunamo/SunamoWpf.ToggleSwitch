@@ -1,5 +1,8 @@
 namespace SunamoWpf.Controls.ToggleSwitch.Borders;
 
+	/// <summary>
+	/// Represents the inner glow border type.
+	/// </summary>
 	public class InnerGlowBorder : ContentControl
 	{
 		/// <summary>
@@ -111,7 +114,7 @@ namespace SunamoWpf.Controls.ToggleSwitch.Borders;
 		/// <summary>
 		/// Gets or sets a value indicating whether the content is clipped.
 		/// </summary>
-		[Category(XlfKeys.Appearance), Description(XlfKeys.SetsWhetherTheContentIsClippedOrNot+ ".")]
+		[Category("Appearance"), Description("Sets whether the content is clipped or not"+ ".")]
 		public bool ClipContent
 		{
 			get
@@ -127,7 +130,7 @@ namespace SunamoWpf.Controls.ToggleSwitch.Borders;
 		/// <summary>
 		/// Gets or sets the content z-index. 0 for behind shadow, 1 for in-front.
 		/// </summary>
-		[Category(XlfKeys.Appearance), Description(XlfKeys.Set0ForBehindTheShadow1ForInFront+ ".")]
+		[Category("Appearance"), Description("Set 0 for behind the shadow 1 for in front"+ ".")]
 		public int ContentZIndex
 		{
 			get
@@ -143,7 +146,7 @@ namespace SunamoWpf.Controls.ToggleSwitch.Borders;
 		/// <summary>
 		/// Gets or sets the inner glow opacity.
 		/// </summary>
-		[Category(XlfKeys.Appearance), Description(XlfKeys.TheInnerGlowOpacity+ ".")]
+		[Category("Appearance"), Description("The inner glow opacity"+ ".")]
 		public double InnerGlowOpacity
 		{
 			get
@@ -159,7 +162,7 @@ namespace SunamoWpf.Controls.ToggleSwitch.Borders;
 		/// <summary>
 		/// Gets or sets the inner glow color.
 		/// </summary>
-		[Category(XlfKeys.Appearance), Description(XlfKeys.TheInnerGlowColor+ ".")]
+		[Category("Appearance"), Description("The inner glow color"+ ".")]
 		public Color InnerGlowColor
 		{
 			get
@@ -176,7 +179,7 @@ namespace SunamoWpf.Controls.ToggleSwitch.Borders;
 		/// <summary>
 		/// Gets or sets the inner glow size.
 		/// </summary>
-		[Category(XlfKeys.Appearance), Description(XlfKeys.TheInnerGlowSize+ ".")]
+		[Category("Appearance"), Description("The inner glow size"+ ".")]
 		public Thickness InnerGlowSize
 		{
 			get
@@ -195,7 +198,7 @@ namespace SunamoWpf.Controls.ToggleSwitch.Borders;
 		/// Gets or sets the border corner radius.
 		/// This is a thickness, as there is a problem parsing CornerRadius types.
 		/// </summary>
-		[Category(XlfKeys.Appearance), Description(XlfKeys.SetsTheCornerRadiusOnTheBorder+ ".")]
+		[Category("Appearance"), Description("Sets the corner radius on the border"+ ".")]
 		public CornerRadius CornerRadius
 		{
 			get
@@ -221,14 +224,14 @@ namespace SunamoWpf.Controls.ToggleSwitch.Borders;
 			_rightGlow = GetTemplateChild("PART_RightGlow") as Border;
 			_bottomGlow = GetTemplateChild("PART_BottomGlow") as Border;
 
-			_leftGlowStop0 = GetTemplateChild("PART_LeftGlowStop0") as GradientStop;
-			_leftGlowStop1 = GetTemplateChild("PART_LeftGlowStop1") as GradientStop;
-			_topGlowStop0 = GetTemplateChild("PART_TopGlowStop0") as GradientStop;
-			_topGlowStop1 = GetTemplateChild("PART_TopGlowStop1") as GradientStop;
-			_rightGlowStop0 = GetTemplateChild("PART_RightGlowStop0") as GradientStop;
-			_rightGlowStop1 = GetTemplateChild("PART_RightGlowStop1") as GradientStop;
-			_bottomGlowStop0 = GetTemplateChild("PART_BottomGlowStop0") as GradientStop;
-			_bottomGlowStop1 = GetTemplateChild("PART_BottomGlowStop1") as GradientStop;
+			_leftGlowStop0 = (GetTemplateChild("PART_LeftGlowStop0") ?? TemplateParts.Find(_leftGlow, "PART_LeftGlowStop0")) as GradientStop;
+			_leftGlowStop1 = (GetTemplateChild("PART_LeftGlowStop1") ?? TemplateParts.Find(_leftGlow, "PART_LeftGlowStop1")) as GradientStop;
+			_topGlowStop0 = (GetTemplateChild("PART_TopGlowStop0") ?? TemplateParts.Find(_topGlow, "PART_TopGlowStop0")) as GradientStop;
+			_topGlowStop1 = (GetTemplateChild("PART_TopGlowStop1") ?? TemplateParts.Find(_topGlow, "PART_TopGlowStop1")) as GradientStop;
+			_rightGlowStop0 = (GetTemplateChild("PART_RightGlowStop0") ?? TemplateParts.Find(_rightGlow, "PART_RightGlowStop0")) as GradientStop;
+			_rightGlowStop1 = (GetTemplateChild("PART_RightGlowStop1") ?? TemplateParts.Find(_rightGlow, "PART_RightGlowStop1")) as GradientStop;
+			_bottomGlowStop0 = (GetTemplateChild("PART_BottomGlowStop0") ?? TemplateParts.Find(_bottomGlow, "PART_BottomGlowStop0")) as GradientStop;
+			_bottomGlowStop1 = (GetTemplateChild("PART_BottomGlowStop1") ?? TemplateParts.Find(_bottomGlow, "PART_BottomGlowStop1")) as GradientStop;
 
 			UpdateGlowColor(InnerGlowColor);
 			UpdateGlowSize(InnerGlowSize);

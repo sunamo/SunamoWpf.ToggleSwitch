@@ -1,5 +1,8 @@
 namespace SunamoWpf.Controls.ToggleSwitch.Borders;
 
+	/// <summary>
+	/// Represents the clipping border type.
+	/// </summary>
 	public class ClippingBorder : ContentControl
 	{
 		/// <summary>
@@ -73,7 +76,7 @@ namespace SunamoWpf.Controls.ToggleSwitch.Borders;
 		/// Gets or sets the border corner radius.
 		/// This is a thickness, as there is a problem parsing CornerRadius types.
 		/// </summary>
-		[Category(XlfKeys.Appearance), Description(XlfKeys.SetsTheCornerRadiusOnTheBorder+ ".")]
+		[Category("Appearance"), Description("Sets the corner radius on the border"+ ".")]
 		public CornerRadius CornerRadius
 		{
 			get
@@ -90,7 +93,7 @@ namespace SunamoWpf.Controls.ToggleSwitch.Borders;
 		/// <summary>
 		/// Gets or sets a value indicating whether the content is clipped.
 		/// </summary>
-		[Category(XlfKeys.Appearance), Description(XlfKeys.SetsWhetherTheContentIsClippedOrNot+ ".")]
+		[Category("Appearance"), Description("Sets whether the content is clipped or not"+ ".")]
 		public bool ClipContent
 		{
 			get
@@ -121,10 +124,10 @@ namespace SunamoWpf.Controls.ToggleSwitch.Borders;
 				_topLeftContentControl.SizeChanged += ContentControlSizeChanged;
 			}
 
-			_topLeftClip = GetTemplateChild("PART_TopLeftClip") as RectangleGeometry;
-			_topRightClip = GetTemplateChild("PART_TopRightClip") as RectangleGeometry;
-			_bottomRightClip = GetTemplateChild("PART_BottomRightClip") as RectangleGeometry;
-			_bottomLeftClip = GetTemplateChild("PART_BottomLeftClip") as RectangleGeometry;
+			_topLeftClip = (GetTemplateChild("PART_TopLeftClip") ?? TemplateParts.Find(_topLeftContentControl, "PART_TopLeftClip")) as RectangleGeometry;
+			_topRightClip = (GetTemplateChild("PART_TopRightClip") ?? TemplateParts.Find(_topRightContentControl, "PART_TopRightClip")) as RectangleGeometry;
+			_bottomRightClip = (GetTemplateChild("PART_BottomRightClip") ?? TemplateParts.Find(_bottomRightContentControl, "PART_BottomRightClip")) as RectangleGeometry;
+			_bottomLeftClip = (GetTemplateChild("PART_BottomLeftClip") ?? TemplateParts.Find(_bottomLeftContentControl, "PART_BottomLeftClip")) as RectangleGeometry;
 
 			UpdateClipContent(ClipContent);
 
