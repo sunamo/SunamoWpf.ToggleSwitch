@@ -1,8 +1,11 @@
-// SunamoWpfControlsToggleSwitch
+﻿// SunamoWpfControlsToggleSwitch
 namespace SunamoWpf.Controls.ToggleSwitch;
 
 public partial class HorizontalToggleSwitchWithLabel : UserControl
 {
+    /// <summary>
+    /// Initializes a new instance of the horizontal toggle switch with label class.
+    /// </summary>
     public HorizontalToggleSwitchWithLabel()
     {
         try
@@ -17,12 +20,16 @@ public partial class HorizontalToggleSwitchWithLabel : UserControl
         }
     }
 
+    /// <summary>
+    /// The label.
+    /// </summary>
     public string Label
     {
         set => tb.Text = value;
     }
 
     internal TextBlock tb = null!;
+    /// <summary>The toggle switch shown next to the label.</summary>
     public HorizontalToggleSwitch monitorClipboard = null!;
     private bool _isUiBuilt;
 
