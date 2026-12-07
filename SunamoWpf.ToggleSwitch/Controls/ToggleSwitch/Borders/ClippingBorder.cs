@@ -121,10 +121,10 @@ namespace SunamoWpf.Controls.ToggleSwitch.Borders;
 				_topLeftContentControl.SizeChanged += ContentControlSizeChanged;
 			}
 
-			_topLeftClip = GetTemplateChild("PART_TopLeftClip") as RectangleGeometry;
-			_topRightClip = GetTemplateChild("PART_TopRightClip") as RectangleGeometry;
-			_bottomRightClip = GetTemplateChild("PART_BottomRightClip") as RectangleGeometry;
-			_bottomLeftClip = GetTemplateChild("PART_BottomLeftClip") as RectangleGeometry;
+			_topLeftClip = (GetTemplateChild("PART_TopLeftClip") ?? TemplateParts.Find(_topLeftContentControl, "PART_TopLeftClip")) as RectangleGeometry;
+			_topRightClip = (GetTemplateChild("PART_TopRightClip") ?? TemplateParts.Find(_topRightContentControl, "PART_TopRightClip")) as RectangleGeometry;
+			_bottomRightClip = (GetTemplateChild("PART_BottomRightClip") ?? TemplateParts.Find(_bottomRightContentControl, "PART_BottomRightClip")) as RectangleGeometry;
+			_bottomLeftClip = (GetTemplateChild("PART_BottomLeftClip") ?? TemplateParts.Find(_bottomLeftContentControl, "PART_BottomLeftClip")) as RectangleGeometry;
 
 			UpdateClipContent(ClipContent);
 

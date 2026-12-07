@@ -169,8 +169,9 @@ public class DropShadowTextBlock : Control
     public override void OnApplyTemplate()
     {
         base.OnApplyTemplate();
-        _dropShadowTranslate = GetTemplateChild("PART_DropShadowTranslate") as TranslateTransform;
-        _dropShadowBrush = GetTemplateChild("PART_DropShadowBrush") as SolidColorBrush;
+        var shadowText = GetTemplateChild("PART_DropShadowText") as DependencyObject;
+        _dropShadowTranslate = (GetTemplateChild("PART_DropShadowTranslate") ?? TemplateParts.Find(shadowText, "PART_DropShadowTranslate")) as TranslateTransform;
+        _dropShadowBrush = (GetTemplateChild("PART_DropShadowBrush") ?? TemplateParts.Find(shadowText, "PART_DropShadowBrush")) as SolidColorBrush;
         UpdateDropShadowPosition();
         UpdateDropShadowBrush();
     }

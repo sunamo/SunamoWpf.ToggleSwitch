@@ -176,13 +176,13 @@ public class OuterGlowBorder : ContentControl
     public override void OnApplyTemplate()
     {
         base.OnApplyTemplate();
-        _shadowOuterStop1 = (GradientStop)GetTemplateChild("PART_ShadowOuterStop1");
-        _shadowOuterStop2 = (GradientStop)GetTemplateChild("PART_ShadowOuterStop2");
-        _shadowVertical1 = (GradientStop)GetTemplateChild("PART_ShadowVertical1");
-        _shadowVertical2 = (GradientStop)GetTemplateChild("PART_ShadowVertical2");
-        _shadowHorizontal1 = (GradientStop)GetTemplateChild("PART_ShadowHorizontal1");
-        _shadowHorizontal2 = (GradientStop)GetTemplateChild("PART_ShadowHorizontal2");
         _outerGlowBorder = (Border)GetTemplateChild("PART_OuterGlowBorder");
+        _shadowOuterStop1 = (GradientStop)(GetTemplateChild("PART_ShadowOuterStop1") ?? TemplateParts.Find(_outerGlowBorder, "PART_ShadowOuterStop1"));
+        _shadowOuterStop2 = (GradientStop)(GetTemplateChild("PART_ShadowOuterStop2") ?? TemplateParts.Find(_outerGlowBorder, "PART_ShadowOuterStop2"));
+        _shadowVertical1 = (GradientStop)(GetTemplateChild("PART_ShadowVertical1") ?? TemplateParts.Find(_outerGlowBorder, "PART_ShadowVertical1"));
+        _shadowVertical2 = (GradientStop)(GetTemplateChild("PART_ShadowVertical2") ?? TemplateParts.Find(_outerGlowBorder, "PART_ShadowVertical2"));
+        _shadowHorizontal1 = (GradientStop)(GetTemplateChild("PART_ShadowHorizontal1") ?? TemplateParts.Find(_outerGlowBorder, "PART_ShadowHorizontal1"));
+        _shadowHorizontal2 = (GradientStop)(GetTemplateChild("PART_ShadowHorizontal2") ?? TemplateParts.Find(_outerGlowBorder, "PART_ShadowHorizontal2"));
         UpdateGlowSize(OuterGlowSize);
         UpdateGlowColor(OuterGlowColor);
     }

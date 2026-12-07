@@ -1,17 +1,7 @@
-﻿    <Application.Resources>
-        <!--Copy ONLY inside of ResourceDictionary tag-->
-        <ResourceDictionary>
-            
-            <!--Start ToggleSwitch-->
-            <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="pack://application:,,,/desktop;component/Controls/ToggleSwitch/Assets/Styles.xaml"/>
-                <ResourceDictionary Source="pack://application:,,,/desktop;component/Controls/ToggleSwitch/Assets/ToggleSwitchStyles.xaml"/>
-            </ResourceDictionary.MergedDictionaries>
+Merge the ToggleSwitch resources in the application startup code:
 
-            <BooleanToVisibilityConverter x:Key="VisibilityConverter"/>
-            <!--End ToggleSwitch-->
+    Resources.MergedDictionaries.Add(new SunamoWpf.Controls.ToggleSwitch.Assets.StylesDictionary());
+    Resources.MergedDictionaries.Add(new SunamoWpf.Controls.ToggleSwitch.Assets.ToggleSwitchStylesDictionary());
+    Resources["VisibilityConverter"] = new System.Windows.Controls.BooleanToVisibilityConverter();
 
-        </ResourceDictionary>
-    </Application.Resources>
-
-	davat vzdy do gridu s column/row Auto
+	Always place the control in a Grid column/row sized Auto.

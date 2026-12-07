@@ -221,14 +221,14 @@ namespace SunamoWpf.Controls.ToggleSwitch.Borders;
 			_rightGlow = GetTemplateChild("PART_RightGlow") as Border;
 			_bottomGlow = GetTemplateChild("PART_BottomGlow") as Border;
 
-			_leftGlowStop0 = GetTemplateChild("PART_LeftGlowStop0") as GradientStop;
-			_leftGlowStop1 = GetTemplateChild("PART_LeftGlowStop1") as GradientStop;
-			_topGlowStop0 = GetTemplateChild("PART_TopGlowStop0") as GradientStop;
-			_topGlowStop1 = GetTemplateChild("PART_TopGlowStop1") as GradientStop;
-			_rightGlowStop0 = GetTemplateChild("PART_RightGlowStop0") as GradientStop;
-			_rightGlowStop1 = GetTemplateChild("PART_RightGlowStop1") as GradientStop;
-			_bottomGlowStop0 = GetTemplateChild("PART_BottomGlowStop0") as GradientStop;
-			_bottomGlowStop1 = GetTemplateChild("PART_BottomGlowStop1") as GradientStop;
+			_leftGlowStop0 = (GetTemplateChild("PART_LeftGlowStop0") ?? TemplateParts.Find(_leftGlow, "PART_LeftGlowStop0")) as GradientStop;
+			_leftGlowStop1 = (GetTemplateChild("PART_LeftGlowStop1") ?? TemplateParts.Find(_leftGlow, "PART_LeftGlowStop1")) as GradientStop;
+			_topGlowStop0 = (GetTemplateChild("PART_TopGlowStop0") ?? TemplateParts.Find(_topGlow, "PART_TopGlowStop0")) as GradientStop;
+			_topGlowStop1 = (GetTemplateChild("PART_TopGlowStop1") ?? TemplateParts.Find(_topGlow, "PART_TopGlowStop1")) as GradientStop;
+			_rightGlowStop0 = (GetTemplateChild("PART_RightGlowStop0") ?? TemplateParts.Find(_rightGlow, "PART_RightGlowStop0")) as GradientStop;
+			_rightGlowStop1 = (GetTemplateChild("PART_RightGlowStop1") ?? TemplateParts.Find(_rightGlow, "PART_RightGlowStop1")) as GradientStop;
+			_bottomGlowStop0 = (GetTemplateChild("PART_BottomGlowStop0") ?? TemplateParts.Find(_bottomGlow, "PART_BottomGlowStop0")) as GradientStop;
+			_bottomGlowStop1 = (GetTemplateChild("PART_BottomGlowStop1") ?? TemplateParts.Find(_bottomGlow, "PART_BottomGlowStop1")) as GradientStop;
 
 			UpdateGlowColor(InnerGlowColor);
 			UpdateGlowSize(InnerGlowSize);
